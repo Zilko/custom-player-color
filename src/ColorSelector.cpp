@@ -101,5 +101,6 @@ void ColorSelector::setGlowEnabled(bool enabled) {
 
     if (!enabled && this->getSelectedColor() == PlayerColor::Glow) {
         this->setSelectedColor(PlayerColor::Main);
+        m_callback(PlayerColor::Main);
     }
 }

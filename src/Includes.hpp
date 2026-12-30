@@ -65,7 +65,7 @@ inline void saveColors() {
 
     auto index = -1;
 
-    for (const auto& optional : g_colors[0]) {
+    for (const auto& optional : g_colors[1]) {
         index++;
 
         if (!optional.has_value()) {
@@ -84,7 +84,7 @@ inline void saveColors() {
 
     index = -1;
 
-    for (const auto& optional : g_colors[1]) {
+    for (const auto& optional : g_colors[0]) {
         index++;
 
         if (!optional.has_value()) {
@@ -120,7 +120,7 @@ inline void loadColors() {
             continue;
         }
 
-        g_colors[0][index] = ColorSet{
+        g_colors[1][index] = ColorSet{
             v["main"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerColor())),
             v["secondary"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerColor2())),
             v["glow"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerGlowColor()))
@@ -134,7 +134,7 @@ inline void loadColors() {
             continue;
         }
 
-        g_colors[1][index] = ColorSet{
+        g_colors[0][index] = ColorSet{
             v["main"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerColor())),
             v["secondary"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerColor2())),
             v["glow"].as<ccColor3B>().unwrapOr(gm->colorForIdx(gm->getPlayerGlowColor()))

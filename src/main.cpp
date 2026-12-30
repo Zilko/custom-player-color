@@ -378,7 +378,6 @@ class $modify(PlayerObject) {
         PlayerObject::switchedToMode(mode);
 
         if (!this->isVanillaPlayer()) {
-            PlayerObject::switchedToMode(mode);
             return;
         }
 
@@ -393,7 +392,6 @@ class $modify(PlayerObject) {
         PlayerObject::toggleFlyMode(p0, p1);
 
         if (!this->isVanillaPlayer()) {
-            PlayerObject::toggleFlyMode(p0, p1);
             return;
         }
 
@@ -469,7 +467,7 @@ class $modify(ProfilePage) {
             auto child = node->getChildByIndex(0);
 
             if (!child) {
-                return;
+                continue;
             }
 
             if (auto simplePlayer = typeinfo_cast<SimplePlayer*>(child)) {
