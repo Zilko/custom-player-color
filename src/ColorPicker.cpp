@@ -41,7 +41,6 @@ bool ColorPicker::init() {
     this->addChild(container);
 
     auto spr = CCSprite::createWithSpriteFrameName("hashtag.png"_spr);
-    spr->setScale(0.085f);
 
     container->addChild(spr);
 

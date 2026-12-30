@@ -53,7 +53,6 @@ bool GamemodeSelector::init() {
         );
     });
     m_defaultsButton->setScaleMultiplier(1.12f);
-    m_defaultsButton->setScale(0.275f);
     
     this->addChild(m_defaultsButton);
 
