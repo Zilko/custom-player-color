@@ -7,6 +7,7 @@
 #include <Geode/modify/GJGarageLayer.hpp>
 #include <Geode/modify/ProfilePage.hpp>
 #include <Geode/modify/GJLevelScoreCell.hpp>
+#include <Geode/modify/CommentCell.hpp>
 
 #include <Geode/ui/Toggler.hpp>
 
@@ -512,13 +513,25 @@ class $modify(GJLevelScoreCell) {
             return;
         }
 
-        auto simplePlayer = static_cast<SimplePlayer*>(m_mainLayer->getChildByID("player-icon"));
+        if (auto simplePlayer = static_cast<SimplePlayer*>(m_mainLayer->getChildByID("player-icon"))) {
+            static_cast<ProSimplePlayer*>(simplePlayer)->setCustomColors(true);
+        }
+    }
 
-        if (!simplePlayer) {
+};
+
+class $modify(CommentCell) {
+
+    void loadFromComment(GJComment* p0) {
+        CommentCell::loadFromComment(p0);
+
+        if (!p0 || !p0->m_userScore || !p0->m_userScore->isCurrentUser()) {
             return;
         }
 
-        static_cast<ProSimplePlayer*>(simplePlayer)->setCustomColors(true);
+        if (auto simplePlayer = static_cast<SimplePlayer*>(m_mainLayer->querySelector(" > main-menu > user-menu > player-icon"))) {
+            static_cast<ProSimplePlayer*>(simplePlayer)->setCustomColors(true);
+        }
     }
-
+    
 };
