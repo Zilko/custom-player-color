@@ -10,9 +10,16 @@
 	"name": "Custom Player Color",
 	"version": "v1.0.0",
 	"developer": "Zilko",
-	"description": "",
+	"tags": [
+		"gameplay", "offline", "enhancement", "utility", "customization"
+	],
+	"description": "it lets you player ur color",
 	"dependencies": {
 		"geode.node-ids": ">=1.24.1"
+	},
+	"links": {
+		"source": "https://github.com/Zilko/custom-player-color",
+		"community": "https://discord.gg/w6yvdzVzBd"
 	},
 	"resources": {
 		"spritesheets": {

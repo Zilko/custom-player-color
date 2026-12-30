@@ -86,7 +86,7 @@ bool ColorPicker::init() {
     
     this->updateLayout();
 
-    m_picker->setPosition(m_picker->getPosition() + m_picker->getScaledContentSize() / 2.f);
+    m_picker->setPosition(m_picker->getPosition() + m_picker->getScaledContentSize() / 2.f + CCPoint{3.15f, 0});
     m_colorButton->setPositionY(m_colorButton->getPositionY() - 0.1f);
     spr->setPositionY(spr->getPositionY() - 2.f);
     m_hexInput->setPositionY(m_hexInput->getPositionY() - 2.f);
