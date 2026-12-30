@@ -311,10 +311,21 @@ class $modify(PlayerObject) {
         }
 
         auto p1 = this->isPlayer1();
-        
+
         m_iconSprite->setColor(::getColor(Gamemode::Cube, p1, PlayerColor::Main));
         m_iconSpriteSecondary->setColor(::getColor(Gamemode::Cube, p1, PlayerColor::Secondary));
         m_iconGlow->setColor(::getColor(Gamemode::Cube, p1, PlayerColor::Glow));
+    }
+
+    void updateGamemode() {
+        if (!this->isVanillaPlayer()) {
+            return;
+        }
+
+        this->PlayerObject::setColor(s_dummyColor);
+        this->PlayerObject::setSecondColor(s_dummyColor);
+        this->PlayerObject::updateGlowColor();
+        this->updateFakeCube();
     }
 
     $override
@@ -374,31 +385,45 @@ class $modify(PlayerObject) {
     }
 
     $override
-    void switchedToMode(GameObjectType mode) {
-        PlayerObject::switchedToMode(mode);
-
-        if (!this->isVanillaPlayer()) {
-            return;
-        }
-
-        this->PlayerObject::setColor(s_dummyColor);
-        this->PlayerObject::setSecondColor(s_dummyColor);
-        this->PlayerObject::updateGlowColor();
-        this->updateFakeCube();
+    void toggleFlyMode(bool p0, bool p1) {
+        PlayerObject::toggleFlyMode(p0, p1);
+        this->updateGamemode();
     }
 
     $override
-    void toggleFlyMode(bool p0, bool p1) {
-        PlayerObject::toggleFlyMode(p0, p1);
+    void toggleBirdMode(bool p0, bool p1) {
+        PlayerObject::toggleBirdMode(p0, p1);
+        this->updateGamemode();
+    }
 
-        if (!this->isVanillaPlayer()) {
-            return;
-        }
+    $override
+    void toggleRollMode(bool p0, bool p1) {
+        PlayerObject::toggleRollMode(p0, p1);
+        this->updateGamemode();
+    }
 
-        this->PlayerObject::setColor(s_dummyColor);
-        this->PlayerObject::setSecondColor(s_dummyColor);
-        this->PlayerObject::updateGlowColor();
-        this->updateFakeCube();
+    $override
+    void toggleDartMode(bool p0, bool p1) {
+        PlayerObject::toggleDartMode(p0, p1);
+        this->updateGamemode();
+    }
+
+    $override
+    void toggleSwingMode(bool p0, bool p1) {
+        PlayerObject::toggleSwingMode(p0, p1);
+        this->updateGamemode();
+    }
+
+    $override
+    void toggleSpiderMode(bool p0, bool p1) {
+        PlayerObject::toggleSpiderMode(p0, p1);
+        this->updateGamemode();
+    }
+
+    $override
+    void toggleRobotMode(bool p0, bool p1) {
+        PlayerObject::toggleRobotMode(p0, p1);
+        this->updateGamemode();
     }
 
 };
